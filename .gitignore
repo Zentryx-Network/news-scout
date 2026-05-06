@@ -1,0 +1,34 @@
+# Plain secrets — NEVER commit
+.env
+.env.local
+.env.*.local
+
+# OK to commit (encrypted with sealed-env)
+!.env.sealed
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build / cache
+.cache/
+dist/
+*.log
+*.tmp
+*.bak
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Wrangler local state (if used)
+.wrangler/
+
+# Added by sealed-env
+.env.local
+.env

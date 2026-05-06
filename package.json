@@ -1,0 +1,27 @@
+{
+  "name": "news-scout",
+  "version": "0.2.0",
+  "description": "Daily security/devops/hosting news digest, sent to your inbox via Resend.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Zentryx Network",
+  "homepage": "https://github.com/Zentryx-Network/news-scout",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zentryx-Network/news-scout.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/news-scout.mjs",
+    "dry": "node scripts/news-scout.mjs --dry",
+    "seal:init": "sealed-env init",
+    "seal:encrypt": "sealed-env encrypt .env",
+    "seal:rotate": "sealed-env rotate"
+  },
+  "dependencies": {
+    "sealed-env": "0.1.0-alpha.2"
+  }
+}

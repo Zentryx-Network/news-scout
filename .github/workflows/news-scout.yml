@@ -1,0 +1,51 @@
+name: News Scout
+
+# ─────────────────────────────────────────────────────────────────
+# Daily security/devops/hosting news digest, sent via Resend.
+# Mon-Fri at 17:00 UTC = 12:00 Bogotá / 14:00 Buenos Aires.
+# Manual run available via the "Run workflow" button on this file.
+#
+# Secrets live encrypted in `.env.sealed` (committed to the repo).
+# At runtime, sealed-env decrypts them using the master key from
+# the SEALED_ENV_KEY GitHub Secret. That's the ONLY secret CI needs:
+# Resend key / recipient / sender are all inside the sealed file.
+# ─────────────────────────────────────────────────────────────────
+
+on:
+  schedule:
+    # min hour dom mon dow  — Mon-Fri only
+    - cron: '0 17 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Print to logs only (no email sent)'
+        type: boolean
+        default: false
+
+jobs:
+  digest:
+    name: Send daily digest
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install deps
+        run: npm ci --omit=dev
+
+      - name: Run scout
+        env:
+          # The single secret CI needs. Decrypts .env.sealed → process.env
+          # at startup of news-scout.mjs (via `import 'sealed-env/config'`).
+          SEALED_ENV_KEY: ${{ secrets.SEALED_ENV_KEY }}
+        run: |
+          if [[ "${{ inputs.dry_run }}" == "true" ]]; then
+            npm run dry
+          else
+            npm start
+          fi
